@@ -80,6 +80,10 @@ Responsive design classes
                 background: get-color(ffffff);
             }
         }
+
+        /* #{$breakpoint} responsive row lines */
+
+        @include responsive-row-lines($breakpoint);
     }
 
     @include media-breakpoint-up($breakpoint) {

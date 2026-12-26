@@ -98,3 +98,39 @@
         }
     }
 }
+
+///
+/// Writes the responsive part of the row-lines class. When a row turns into
+/// flex, its cells may stack: the line between rows is dropped, and is drawn
+/// between stacked cells instead, that is, on top of every full-width cell
+/// but the first one.
+///
+/// @param {string} $breakpoint - The current breakpoint.
+///
+@mixin responsive-row-lines($breakpoint) {
+    $breakpoints: map-keys($grid-breakpoints);
+
+    // Rows that are flex at this breakpoint: the ones that became flex here,
+    // or at a larger breakpoint.
+    $flex-rows: ();
+
+    @for $i from index($breakpoints, $breakpoint) through length($breakpoints) {
+        $flex-rows: append($flex-rows, '.flex-#{nth($breakpoints, $i)}', comma);
+    }
+
+    .row-lines > tbody > tr {
+        &.flex-#{$breakpoint} > td {
+            border-top: 0;
+        }
+
+        &:is(#{$flex-rows}) > td + td {
+            &[class*="width-#{$breakpoint}-"] {
+                border-top: 0;
+            }
+
+            &.width-#{$breakpoint}-100 {
+                border-top: $row-line;
+            }
+        }
+    }
+}

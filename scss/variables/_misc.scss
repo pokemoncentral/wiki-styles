@@ -9,3 +9,8 @@ $unitless-roundyness: 10;
 // Minimum percentage responsive width for which
 // no float is allowed
 $no-float-with: 80;
+
+///
+/// The line drawn between table entries by the row-lines class.
+///
+$row-line: 1px solid var(--border-color-subtle, #c8ccd1);

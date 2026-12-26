@@ -134,6 +134,18 @@ Spacing related classes
 
 /**************************************************
 
+Lines between table rows
+
+**************************************************/
+
+// Rows without td, such as headers, get no line below them. See the
+// responsive-row-lines mixin for rows that turn into flex.
+.row-lines > tbody > tr:has(> td) + tr > td {
+    border-top: $row-line;
+}
+
+/**************************************************
+
 Overflow related classes
 
 **************************************************/
