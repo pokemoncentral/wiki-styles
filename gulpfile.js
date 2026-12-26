@@ -48,7 +48,12 @@ const opts = {
     },
 
     remote: {
-        base: null
+        base: null,
+
+        // Wikimedia answers 403 to requests without a User-Agent
+        requestOptions: {
+            headers: { 'User-Agent': 'wiki-styles-build/1.0' }
+        }
     },
 
     scss: {
